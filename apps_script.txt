@@ -1,0 +1,138 @@
+// ============================================
+// GOOGLE SHEETS - MONITORING KEBAKARAN 
+// ============================================
+
+const SECRET_KEY = "sheet123";
+
+const SHEET_NAME = "data monitoring kebakaran kelompok 12";
+
+const HEADERS = [
+  "Tanggal",
+  "Waktu",
+  "ID Node",
+  "Sequence",
+  "Status",
+  "Asap (ADC)",
+  "Suhu (°C)",
+  "Kelembapan (%)",
+  "Sensor Api",
+  "RSSI",
+  "SNR",
+  "Timestamp",
+  "Skor D2"
+];
+
+function getMonitoringSheet() {
+  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+
+  let sheet = spreadsheet.getSheetByName(SHEET_NAME);
+
+  if (!sheet) {
+    sheet = spreadsheet.insertSheet(SHEET_NAME);
+  }
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(HEADERS);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, HEADERS.length)
+      .setFontWeight("bold");
+  }
+
+  return sheet;
+}
+
+function doPost(e) {
+  try {
+    if (!e || !e.postData || !e.postData.contents) {
+      return jsonResponse({
+        success: false,
+        message: "Request POST kosong"
+      });
+    }
+
+    const data = JSON.parse(e.postData.contents);
+
+    if (data.secret !== SECRET_KEY) {
+      return jsonResponse({
+        success: false,
+        message: "Secret tidak sesuai"
+      });
+    }
+
+    if (data.id === undefined || data.status === undefined) {
+      return jsonResponse({
+        success: false,
+        message: "ID Node atau status tidak tersedia"
+      });
+    }
+
+    const sheet = getMonitoringSheet();
+
+    const tanggal = data.tanggal || "-";
+    const waktu = data.waktu || "-";
+
+    sheet.appendRow([
+      tanggal,
+      waktu,
+      data.id,
+      data.seq ?? "-",
+      data.status,
+      data.asap ?? "-",
+      data.suhu ?? "-",
+      data.lembap ?? "-",
+      data.api ?? "-",
+      data.rssi ?? "-",
+      data.snr ?? "-",
+      data.timestamp ?? "-",
+      data.skor ?? "-"
+    ]);
+
+    return jsonResponse({
+      success: true,
+      message: "DATA BERHASIL DISIMPAN",
+      row: sheet.getLastRow()
+    });
+
+  } catch (error) {
+    return jsonResponse({
+      success: false,
+      message: error.message
+    });
+  }
+}
+
+function doGet() {
+  return jsonResponse({
+    success: true,
+    message: "Google Sheets Web App aktif"
+  });
+}
+
+function jsonResponse(data) {
+  return ContentService
+    .createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function testSpreadsheet() {
+  const sheet = getMonitoringSheet();
+
+  sheet.appendRow([
+    "22 November 2026",
+    "14:00:00",
+    "TEST_NODE",
+    1,
+    "AMAN",
+    100,
+    30,
+    60,
+    0,
+    -50,
+    8,
+    Date.now(),
+    1.23
+  ]);
+
+  Logger.log("Data uji berhasil ditambahkan.");
+}
+
