@@ -1,10 +1,5 @@
 // =====================================================
 // NODE SENSOR - KELOMPOK 12
-// Sistem Monitoring dan Deteksi Dini Kebakaran Hutan
-// ESP32 + RFM95W + MQ-2 + DHT22 + Flame Sensor
-// Versi 5 (konstanta: SIGMA_MIN_ASAP 40, SIGMA_MIN_SUHU 0,8, D2_BAHAYA 21,108)
-// Versi 4: ML adaptif MULTIVARIAT (jarak Mahalanobis MQ-2 + DHT22)
-// Ambang pada skor D2 berasal dari kuantil chi-square (3 derajat bebas)
 // =====================================================
 
 #include <SPI.h>
