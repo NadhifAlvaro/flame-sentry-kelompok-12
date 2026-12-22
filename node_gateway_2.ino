@@ -12,26 +12,26 @@
 // 1. KONFIGURASI WIFI
 // =====================================================
 
-const char* WIFI_SSID = "Yang paling ganteng disini";
-const char* WIFI_PASSWORD = "Raphiansyah";
+const char* WIFI_SSID = "ISI NAMA WIFI"; // WIFI HARUS 2.4GHZ
+const char* WIFI_PASSWORD = "ISI PASSWORD WIFI"; // ISI
 
 // =====================================================
 // 2. KONFIGURASI FIREBASE
 // =====================================================
 
-const char* FIREBASE_API_KEY = "AIzaSyA7bF4o8b-8Un5BKfQ21FeuGMUPhssECQE";
+const char* FIREBASE_API_KEY = "ISI FIREBASE API KEY"; // ISI
 
-const char* FIREBASE_EMAIL = "gateway1@gmail.com";
-const char* FIREBASE_PASSWORD = "g123456789";
+const char* FIREBASE_EMAIL = "ISI FIREBASE EMAIL"; // ISI
+const char* FIREBASE_PASSWORD = "ISI PASSWORD EMAIL FIREBASE"; //ISI
 
 const char* DATABASE_URL =
-"https://monitoring-kebakaran-klmpk-11-default-rtdb.asia-southeast1.firebasedatabase.app";
+"ISI URL FIREBASE"; //ISI
 
 const char* GATEWAY_UID =
-"zxStKqX33kcfSHmnYfeOSaTUkel1";
+"ISI UID GATEWAY PADA FIREBASE"; // ISI
 
-const char* SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwGDJmTi8kd8aDIMz1eNttwFC9KD5mgW0CxdQoTNxyKw82ur0RWjVAdqYLTY9rHeiOY/exec";
-const char* SHEETS_SECRET = "sheet123";
+const char* SHEETS_WEB_APP_URL = "ISI URL SPREADSHEET"; // ISI
+const char* SHEETS_SECRET = "ISI SECRET PADA SPREADSHEET"; // ISI
 
 // =====================================================
 // 3. PIN LORA
