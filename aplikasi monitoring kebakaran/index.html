@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Monitoring Kebakaran</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HALAMAN LOGIN -->
+    <main id="loginPage" class="login-page">
+        <section class="login-panel">
+            <div class="login-icon">🔥</div>
+            <h1>Monitoring Kebakaran</h1>
+            <p class="login-subtitle">Silakan login untuk mengakses dashboard</p>
+
+            <form id="loginForm">
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Masukkan email"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Masukkan password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" id="loginButton">
+                    Login
+                </button>
+
+                <p id="loginMessage" class="message" role="status"></p>
+            </form>
+
+            <p class="login-footer">Sistem Monitoring Kebakaran Kelompok 12</p>
+        </section>
+    </main>
+
+
+    <!-- HALAMAN DASHBOARD -->
+    <main id="dashboardPage" class="dashboard-page" hidden>
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard Monitoring Kebakaran</h1>
+                <p>Sistem Pemantauan Sensor Berbasis ESP32 dan LoRa</p>
+            </div>
+
+            <button id="logoutButton" class="logout-button">
+                Logout
+            </button>
+        </header>
+
+        <section class="connection-panel">
+            <div>
+                <span class="connection-label">Koneksi Firebase</span>
+                <strong id="connectionStatus">Menghubungkan...</strong>
+            </div>
+
+            <div>
+                <span class="connection-label">ID Node</span>
+                <strong id="nodeId">-</strong>
+            </div>
+
+            <div>
+                <span class="connection-label">Waktu Data Terakhir</span>
+                <strong id="lastUpdate">-</strong>
+            </div>
+        </section>
+
+
+        <!-- STATUS KEBAKARAN -->
+        <section class="status-section">
+            <div class="section-title">
+                <h2>Status Kebakaran</h2>
+                <p>Status terkini berdasarkan pembacaan sensor</p>
+            </div>
+
+            <div id="statusCard" class="status-card status-unknown">
+                <span class="status-indicator"></span>
+                <div>
+                    <span class="status-caption">STATUS SISTEM</span>
+                    <h2 id="fireStatus">MENUNGGU DATA</h2>
+                    <p id="statusDescription">Belum ada data sensor yang diterima.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- KARTU SENSOR -->
+        <section class="sensor-section">
+            <div class="section-title">
+                <h2>Monitoring Sensor</h2>
+                <p>Informasi pembacaan sensor secara langsung</p>
+            </div>
+
+            <div class="sensor-grid">
+
+                <article class="sensor-card">
+                    <div class="sensor-icon">🌡️</div>
+                    <h3>Suhu</h3>
+                    <p class="sensor-value">
+                        <span id="temperature">-</span>
+                        <small>°C</small>
+                    </p>
+                    <span class="sensor-description">DHT22</span>
+                </article>
+
+                <article class="sensor-card">
+                    <div class="sensor-icon">💧</div>
+                    <h3>Kelembapan</h3>
+                    <p class="sensor-value">
+                        <span id="humidity">-</span>
+                        <small>%</small>
+                    </p>
+                    <span class="sensor-description">DHT22</span>
+                </article>
+
+                <article class="sensor-card">
+                    <div class="sensor-icon">🌫️</div>
+                    <h3>Asap</h3>
+                    <p class="sensor-value">
+                        <span id="smoke">-</span>
+                        <small>ADC</small>
+                    </p>
+                    <span class="sensor-description">MQ-2</span>
+                </article>
+
+                <article class="sensor-card">
+                    <div class="sensor-icon">🔥</div>
+                    <h3>Sensor Api</h3>
+                    <p class="sensor-value" id="flame">-</p>
+                    <span class="sensor-description">Flame Sensor</span>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- RIWAYAT -->
+        <section class="history-section">
+            <div class="section-title">
+                <h2>Riwayat Monitoring</h2>
+                <p>Menampilkan maksimal 10 data terbaru yang tersimpan di Firebase</p>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Tanggal</th>
+                            <th>Waktu</th>
+                            <th>ID Node</th>
+                            <th>Status</th>
+                            <th>Suhu (°C)</th>
+                            <th>Kelembapan (%)</th>
+                            <th>Asap (ADC)</th>
+                            <th>Sensor Api</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTable">
+                        <tr>
+                            <td colspan="9" class="empty-row">
+                                Menunggu data riwayat...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="historyMessage" class="history-message"></p>
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>Monitoring Kebakaran Kelompok 12</p>
+        </footer>
+
+    </main>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

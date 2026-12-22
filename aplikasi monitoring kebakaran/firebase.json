@@ -1,0 +1,12 @@
+{
+  "hosting": {
+    "site": "flame-sentry-kelompok-12",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}
+
